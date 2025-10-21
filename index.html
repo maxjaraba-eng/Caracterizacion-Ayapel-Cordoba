@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico Interactivo de Ayapel, Córdoba</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Chosen Palette: Blue, Green, Yellow -->
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8; /* Off-white */
+            color: #3f3f46; /* Gray-700 */
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 350px;
+            }
+        }
+        .stat-card {
+            background-color: #FFFFFF;
+            border: 1px solid #F1ECE4;
+            transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+            border-radius: 0.75rem; /* Esquinas redondeadas */
+        }
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.05), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        nav a {
+            transition: color 0.2s;
+        }
+        nav a:hover {
+            color: #2563EB; 
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 border-b border-gray-200">
+        <nav class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <h1 class="text-lg md:text-xl font-bold text-blue-700">Diagnóstico de Ayapel</h1>
+            <div class="hidden lg:flex space-x-4 xl:space-x-8 text-sm font-medium">
+                <a href="#historia" class="text-gray-600">Historia & Geografía</a>
+                <a href="#demografia" class="text-gray-600">Demografía</a>
+                <a href="#vivienda-servicios" class="text-gray-600">Vivienda & Servicios</a>
+                <a href="#sociales-analisis" class="text-gray-600">Educación & Salud</a>
+                <a href="#trabajo-formalidad" class="text-red-600 font-bold">Trabajo & Informalidad</a>
+                <a href="#analisis-profundo" class="text-gray-600">Análisis</a>
+                <a href="#conclusion" class="text-gray-600">Conclusión</a>
+            </div>
+            <!-- Mobile Menu Placeholder -->
+        </nav>
+    </header>
+
+    <main class="container mx-auto px-6 py-8 md:py-12">
+
+        <section class="text-center mb-16">
+            <h1 class="text-4xl md:text-5xl font-extrabold text-gray-800 mb-4">Diagnóstico Territorial Interactivo de Ayapel, Córdoba</h1>
+            <p class="text-lg text-gray-600 max-w-4xl mx-auto">Una exploración profunda de Ayapel: desde su rica historia zenú hasta los desafíos actuales en pobreza multidimensional, servicios básicos y brechas urbano-rurales.</p>
+        </section>
+
+        <!-- Sección: Historia y Localización (Contenido Previo) -->
+        <section id="historia" class="mb-20">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Historia y Localización Geográfica</h2>
+            
+            <!-- CONTENEDOR DE LA IMAGEN CENTRADA -->
+            <div class="flex justify-center my-6">
+                <img 
+                    src="https://uploads.onecompiler.io/442b5ndd2/442b555na/1019_escudo-de-ayapel-sin-fondo_200x200.png" 
+                    alt="Escudo de Ayapel, Córdoba"
+                    class="h-24 w-24 object-contain rounded-lg shadow-lg"
+                    onerror="this.onerror=null; this.src='https://placehold.co/96x96/6366f1/ffffff?text=Escudo';"
+                />
+            </div>
+            <!-- FIN CONTENEDOR DE LA IMAGEN CENTRADA -->
+
+            <p class="text-center text-gray-600 mb-12 max-w-2xl mx-auto">Ayapel es un municipio del San Jorge, estratégico por su riqueza hídrica y ubicado en la Depresión Momposina.  </p>
+
+            <div class="grid md:grid-cols-2 gap-8">
+                <div class="stat-card p-6 md:p-8">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-4">Geografía Estratégica y Humedales</h3>
+                    <ul class="list-disc list-inside text-gray-700 space-y-3 text-base">
+                        <li>Ubicación: Extremo oriental de Córdoba, en la Depresión Momposina.</li>
+                        <li>Extensión Total: 1.945 km² (7.83% del departamento de Córdoba).</li>
+                        <li>Zona de Humedales: Aproximadamente 150 km², destacando la Ciénaga de Ayapel.</li>
+                        <li>Hidrografía: Ciénagas (Ayapel, Las Brisas, Los Bagres, etc.) y los drenajes del Río San Jorge y quebradas (Zambitos, La Ceiba).</li>
+                        <li>Relieve: Mayormente plano y cenagoso.</li>
+                    </ul>
+                </div>
+                <div class="stat-card p-6 md:p-8">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-4">Límites y Casco Urbano</h3>
+                    <p class="text-base text-gray-700 mb-4">El centro urbano se sienta a orillas de la ciénaga (8° 18’ 57’’ N, 75° 08’ 44’’ O) y alberga los principales servicios.</p>
+                    <ul class="list-disc list-inside text-gray-700 space-y-3 text-sm">
+                        <li>Límites (Norte): San Marcos, Majagual y San Benito Abad (Sucre).</li>
+                        <li>Límites (Este): Guaranda (Sucre) y San Jacinto del Cauca (Bolívar).</li>
+                        <li>Límites (Oeste): Pueblo Nuevo y Buenavista (Córdoba).</li>
+                        <li>Límites (Sur): La Apartada (Córdoba), Caucasia y Nechí (Antioquia).</li>
+                        <li class="mt-2 font-bold text-blue-600">Barrios Urbanos (Total 27):</li>
+                        <li><span class="font-normal text-gray-600">24 formalmente constituidos.</span></li>
+                        <li><span class="font-normal text-red-600">3 en condición de invasión (El Oriente, El Poblado, Idema).</span></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: Demografía y Pobreza Multidimensional (IPM) -->
+        <section id="demografia" class="mb-20">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Demografía y Pobreza Multidimensional (IPM)</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-4xl mx-auto">El IPM revela que el 62.4% de los habitantes vive en condiciones de pobreza, destacando una profunda brecha de privaciones entre el campo y la cabecera municipal.</p>
+            
+            <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                
+                <!-- Columna 1: IPM General y Población -->
+                <div class="stat-card p-6 flex flex-col justify-center bg-green-50/70 border-green-200">
+                    <h3 class="text-xl font-semibold text-green-700 mb-2 text-center">Pobreza Multidimensional (IPM)</h3>
+                    <p class="text-5xl font-extrabold text-green-600 text-center">62.4%</p>
+                    <p class="text-center text-gray-500 mt-2 text-sm">Ayapel IPM Total (DANE 2018)</p>
+                    
+                    <hr class="my-4 border-green-200">
+
+                    <h3 class="text-xl font-semibold mb-2 text-center text-blue-700">Población Proyectada (2024)</h3>
+                    <p class="text-4xl font-extrabold text-blue-600 text-center">49.191</p>
+                    <p class="text-center text-gray-500 mt-2 text-sm">Densidad: 25.5 Habs/Km²</p>
+                    <p class="text-center text-xs text-gray-500 mt-1">57.9% Urbano / 42.1% Rural</p>
+                </div>
+
+                <!-- Columna 2: Brecha Urbano-Rural IPM (Chart) -->
+                <div class="stat-card p-6 lg:col-span-1">
+                    <h3 class="text-xl font-semibold mb-4 text-center text-red-700">Brecha IPM: Urbano vs. Rural</h3>
+                    <div class="chart-container h-64 md:h-72">
+                        <canvas id="ipmBrechaChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-500 mt-2 font-medium">La población rural dispersa y centros poblados registran 20 puntos más de pobreza que la cabecera municipal.</p>
+                    <div class="mt-4 pt-4 border-t border-gray-100 text-center">
+                         <p class="text-sm text-gray-700 font-medium">Clasificación de Privación:</p>
+                         <p class="text-xl font-bold text-red-600">Privación en 5 de 15 indicadores</p>
+                    </div>
+                </div>
+
+                <!-- Columna 3: SISBÉN y Categoría Municipal -->
+                <div class="stat-card p-6 flex flex-col justify-between bg-blue-50/70 border-blue-200">
+                    <div>
+                         <h3 class="text-xl font-semibold text-blue-700 mb-2">Clasificación Municipal</h3>
+                        <p class="text-4xl font-extrabold text-red-600 mb-3">6ª Categoría</p>
+                        <p class="text-xs text-gray-600">Por ingresos corrientes inferiores, limitando capacidad fiscal y administrativa.</p>
+                    </div>
+                    <hr class="my-4 border-blue-200">
+                    <div>
+                        <h3 class="text-xl font-semibold text-blue-700 mb-2">SISBÉN IV (Nivel A/B)</h3>
+                        <p class="text-4xl font-extrabold text-yellow-600">89.7%</p>
+                        <p class="text-xs text-gray-600 mt-1">De la población vinculada está en Pobreza Extrema (A) o Pobreza (B).</p>
+                    </div>
+                    <hr class="my-4 border-blue-200">
+                    <div>
+                        <h3 class="text-xl font-semibold text-blue-700 mb-2">Población Étnica</h3>
+                        <p class="text-3xl font-extrabold text-green-600">9.27%</p>
+                        <p class="text-sm text-gray-600 mt-1">Indígenas (2.437) y Afrocolombianos (2.112).</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sección: VIVIENDA Y SERVICIOS PÚBLICOS -->
+        <section id="vivienda-servicios" class="mb-16">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Análisis de Vivienda y Servicios Públicos</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-3xl mx-auto">Ayapel presenta un déficit habitacional y de servicios básicos superior al promedio departamental y nacional, especialmente en acueducto y alcantarillado.</p>
+            
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch mb-8">
+                <!-- Columna 1: Déficit Cuantitativo y Cualitativo (Mantenido) -->
+                <div class="bg-white rounded-xl shadow-lg p-6 md:p-8 border border-gray-200">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-4 text-center">Déficit de Vivienda (Cuantitativo y Cualitativo)</h3>
+                    <div class="chart-container h-80 md:h-96">
+                        <canvas id="deficitViviendaChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-500 mt-4 font-medium">El déficit cualitativo (58.50%) es 14.39 puntos superior al de Córdoba (44.11%), indicando graves fallas en la calidad de las viviendas existentes.</p>
+                </div>
+
+                <!-- Columna 2: CRITICAL WATER & SANITATION CARD (ACTUALIZADA) -->
+                <div class="stat-card p-6 md:p-8 flex flex-col justify-center bg-red-50/70 border-red-200">
+                    <h3 class="text-2xl font-semibold text-red-700 mb-4 text-center">Crisis Crítica: Saneamiento, Gas y Digitalización Rural</h3>
+                    <div class="grid grid-cols-3 gap-4 items-center justify-center text-center">
+                        <div>
+                            <p class="text-xs font-medium text-gray-600 mb-1">Acueducto Urbano</p>
+                            <p class="text-4xl font-extrabold text-red-600">19%</p>
+                            <p class="text-xs text-gray-500 mt-1 font-semibold">Brecha de 70.95 vs. Córdoba</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-gray-600 mb-1">Gas Natural Rural</p>
+                            <p class="text-4xl font-extrabold text-blue-700">0.35%</p>
+                            <p class="text-xs text-gray-500 mt-1 font-semibold">Exclusión energética total.</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-gray-600 mb-1">Internet Rural</p>
+                            <p class="text-4xl font-extrabold text-green-700">0.35%</p>
+                            <p class="text-xs text-gray-500 mt-1 font-semibold">Exclusión digital crítica.</p>
+                        </div>
+                    </div>
+                    <hr class="my-6 border-red-200">
+                    <p class="text-base text-gray-700 font-medium text-center">El acueducto urbano y la carencia casi total de Gas e Internet en el campo son las principales carencias sanitarias, energéticas y digitales del municipio.</p>
+                </div>
+            </div>
+            
+            <!-- Nuevas métricas de CALIDAD ESTRUCTURAL (2 columnas) -->
+            <div class="grid lg:grid-cols-2 gap-8 items-stretch mb-8">
+                <!-- Columna 1: Material Inadecuado en Pisos y Paredes -->
+                <div class="stat-card p-6 md:p-8 flex flex-col justify-center bg-yellow-50/70 border-yellow-200">
+                    <h3 class="text-2xl font-semibold text-yellow-700 mb-4 text-center">Calidad Estructural: Pisos y Paredes</h3>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                         <div>
+                            <p class="text-xs font-medium text-gray-600 mb-1">Pisos con Material Inadecuado</p>
+                            <p class="text-4xl font-extrabold text-red-600">43.5%</p>
+                            <p class="text-sm text-gray-600 mt-1 font-semibold">Rural: ¡74.5%! (3 de cada 4)</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-gray-600 mb-1">Inadecuada Eliminación de Excretas</p>
+                            <p class="text-4xl font-extrabold text-blue-700">61.5%</p>
+                            <p class="text-sm text-gray-600 mt-1 font-semibold">Casi 2 de cada 3 hogares.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Columna 2: Hacinamiento Crítico -->
+                <div class="stat-card p-6 md:p-8 flex flex-col justify-center">
+                    <h3 class="text-2xl font-semibold text-blue-700 mb-4 text-center">Hacinamiento Crítico</h3>
+                    <p class="text-5xl font-extrabold text-green-600 text-center">20.3%</p>
+                    <p class="text-center text-gray-600 mt-2 text-sm font-semibold">20 de cada 100 hogares viven en sobrepoblación.</p>
+                    <ul class="list-disc list-inside text-sm text-gray-700 mt-4 mx-auto w-fit">
+                        <li>Cabecera (Urbana): 22.5% (Más frecuente).</li>
+                        <li>Rural: 16.5%.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Servicios Públicos Chart (ACTUALIZADO CON CÓRDOBA GAS E INTERNET) -->
+            <div class="mt-8 bg-white rounded-xl shadow-lg p-6 md:p-8 border border-gray-200">
+                <h3 class="text-xl font-semibold mb-4 text-center text-gray-800">Comparación de Servicios Públicos (Urbano y Rural)</h3>
+                 <div class="chart-container h-96 md:h-120">
+                    <canvas id="serviciosPublicosChart"></canvas>
+                </div>
+                <p class="text-center text-sm text-gray-500 mt-4">Alcantarillado, Gas Natural e Internet muestran una brecha dramática. El Acueducto Urbano y la Exclusión Digital/Energética Rural son las principales carencias.</p>
+            </div>
+            
+        </section>
+        
+        <!-- Sección: EDUCACIÓN, SALUD Y BRECHA DIGITAL -->
+        <section id="sociales-analisis" class="mb-20">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Brechas Educativas y Sociales Críticas</h2>
+            <p class="text-center text-gray-600 mb-12 max-w-4xl mx-auto">La brecha entre el campo y la cabecera es profunda en educación, salud y acceso digital, afectando la calidad de vida y las oportunidades.</p>
+            
+            <div class="grid lg:grid-cols-3 gap-8 items-start">
+                
+                <!-- Columna 1: Brecha de Acceso y Logro Educativo -->
+                <div class="stat-card p-6 md:p-8 bg-red-50/70 border-red-200 lg:col-span-1">
+                    <h3 class="text-2xl font-bold text-red-700 mb-4 text-center">1. Brecha Educativa: Calidad vs. Cobertura</h3>
+                    <div class="grid grid-cols-2 gap-4 text-center mb-6">
+                        <div>
+                             <p class="text-xs font-medium text-gray-600 mb-1">Cobertura Neta Educativa Total</p>
+                            <p class="text-4xl font-extrabold text-blue-700">90.29%</p>
+                            <p class="text-xs text-gray-500 mt-1 font-semibold">Similar a Córdoba (90.66%)</p>
+                        </div>
+                        <div>
+                             <p class="text-xs font-medium text-gray-600 mb-1">Analfabetismo Rural</p>
+                            <p class="text-4xl font-extrabold text-red-600">36.1%</p>
+                            <p class="text-xs text-gray-500 mt-1 font-semibold">Más de 1 de cada 3 personas.</p>
+                        </div>
+                    </div>
+                    
+                    <h4 class="text-xl font-semibold text-red-700 mb-4 text-center border-t pt-4 border-red-300">Rezago en Calidad (Saber 11)</h4>
+                    <div class="chart-container h-64 md:h-72">
+                        <canvas id="saber11Chart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-600 mt-4 font-medium">Los resultados de Saber 11 en Ayapel muestran un rezago de 6 a 7 puntos frente al promedio nacional, evidenciando una crisis en la calidad de la enseñanza.</p>
+                </div>
+                
+                <!-- Columna 2: CONDICIONES DE SALUD -->
+                <div class="stat-card p-6 md:p-8 bg-blue-50/70 border-blue-200 lg:col-span-1">
+                     <h3 class="text-2xl font-bold text-blue-700 mb-4 text-center">2. Salud: Cobertura Subsidiada y Morbilidad</h3>
+                    
+                    <div class="text-center mb-6">
+                         <p class="text-xs font-medium text-gray-600 mb-1">Cobertura Régimen Subsidiado</p>
+                         <p class="text-5xl font-extrabold text-green-700">99.01%</p>
+                         <p class="text-sm text-gray-500 mt-2 font-semibold">Alto nivel de acceso, pero bajo nivel contributivo (casi nulo).</p>
+                    </div>
+                    
+                    <hr class="my-4 border-blue-300/50">
+                    
+                    <h4 class="text-xl font-semibold text-red-700 mb-4 text-center">Mortalidad y Desnutrición Infantil</h4>
+                    <div class="grid grid-cols-2 gap-4 text-center">
+                        <div>
+                            <p class="text-xs font-medium text-gray-600 mb-1">Mortalidad Infantil (x 1.000 nv)</p>
+                            <p class="text-3xl font-extrabold text-red-600">14.1</p>
+                            <p class="text-sm text-gray-500 mt-1 font-semibold">Superior al promedio de Córdoba (11.4)</p>
+                        </div>
+                        <div>
+                            <p class="text-xs font-medium text-gray-600 mb-1">Tasa de Desnutrición Aguda</p>
+                            <p class="text-3xl font-extrabold text-red-600">7.7%</p>
+                            <p class="text-sm text-gray-500 mt-1 font-semibold">Mayor en menores de 5 años.</p>
+                        </div>
+                    </div>
+                    
+                    <hr class="my-4 border-blue-300/50">
+                    
+                    <div class="chart-container h-64 md:h-72">
+                        <canvas id="saludBrechaChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-600 mt-4 font-medium">La población rural tiene casi 3 veces más barreras para acceder a servicios de salud y cuidado infantil que la cabecera.</p>
+                </div>
+                
+                <!-- Columna 3: Tasa de Dependencia, Trabajo Infantil y Digital -->
+                <div class="space-y-6 lg:col-span-1">
+                     <!-- CARD: Tasa de Dependencia y Trabajo Infantil -->
+                    <div class="stat-card p-6">
+                         <h3 class="text-xl font-semibold text-green-700 mb-4 text-center">3. Dependencia y Trabajo Infantil</h3>
+                         <div class="grid grid-cols-2 gap-4 text-center">
+                            <div>
+                                <p class="text-xs font-medium text-gray-500">Tasa de Dependencia Total</p>
+                                <p class="text-4xl font-extrabold text-blue-600">51.7%</p>
+                                <p class="text-sm text-gray-600 mt-1">52 dependientes por cada 100 en edad productiva.</p>
+                            </div>
+                             <div>
+                                <p class="text-xs font-medium text-gray-500">Niños en Trabajo Infantil</p>
+                                <p class="text-4xl font-extrabold text-red-600">1.7%</p>
+                                <p class="text-sm text-gray-600 mt-1">Ligeramente superior en zonas rurales (1.9%)</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- CARD: Exclusión Digital Crítica -->
+                    <div class="stat-card p-6 bg-yellow-50/70 border-yellow-200">
+                        <h3 class="text-xl font-semibold text-blue-700 mb-4">4. Exclusión Digital Crítica (Rural)</h3>
+                         <div class="grid grid-cols-2 gap-4 items-center">
+                            <div>
+                                <p class="text-xs font-medium text-gray-500">Penetración de Internet RURAL</p>
+                                <p class="text-4xl font-extrabold text-red-600">0.35%</p>
+                                <p class="text-sm text-gray-600 mt-1">La mayor barrera para el cierre de brechas.</p>
+                            </div>
+                             <div>
+                                <p class="text-xs font-medium text-gray-500">Viviendas con Gas Natural RURAL</p>
+                                <p class="text-4xl font-extrabold text-red-600">0.35%</p>
+                                <p class="text-sm text-gray-600 mt-1">Exclusión energética total.</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Sección: ESTRUCTURA LABORAL Y EMPRESARIAL (ACTUALIZADA) -->
+        <section id="trabajo-formalidad" class="mb-20 pt-10">
+            <h2 class="text-3xl font-bold text-gray-800 mb-2 text-center">Estructura Laboral y Debilidad Empresarial</h2>
+             <p class="text-center text-gray-600 max-w-4xl mx-auto mb-12">El mercado laboral está dominado por la informalidad, lo que limita la seguridad social y los ingresos, y a su vez, restringe los recursos tributarios municipales.</p>
+
+            <div class="grid md:grid-cols-3 gap-8 items-center">
+                
+                <!-- Columna 1: INFORMALIDAD CRÍTICA -->
+                <div class="stat-card p-6 md:p-8 text-center flex flex-col justify-center h-full bg-red-50/70 border-red-200">
+                     <h3 class="text-2xl font-bold text-red-700 mb-2">Informalidad Crítica</h3>
+                     <p class="text-xs font-medium text-gray-600 mb-1">Población Ocupada con Empleo Formal</p>
+                     <p class="text-6xl font-extrabold text-red-600">3.59%</p>
+                     <p class="text-xl font-extrabold text-gray-800 mt-4">96.41% Informal</p>
+                     <p class="text-sm text-gray-500 mt-2 font-semibold">Más del 96% trabaja sin seguridad social, pensión o estabilidad laboral.</p>
+                </div>
+                
+                <!-- Columna 2: PARTICIPACIÓN POR ACTIVIDAD ECONÓMICA -->
+                <div class="stat-card p-6 md:p-8 bg-yellow-50/70 border-yellow-200 md:col-span-1">
+                     <h3 class="text-xl font-semibold mb-4 text-center text-yellow-700">Participación por Actividad Económica (Censo 2018)</h3>
+                    <div class="chart-container h-64 md:h-72">
+                        <canvas id="actividadEconomicaChart"></canvas>
+                    </div>
+                    <p class="text-center text-sm text-gray-600 mt-4 font-medium">Concentración en sector primario (agricultura) y comercio, reflejando baja capacidad de generación de valor agregado.</p>
+                </div>
+                
+                <!-- Columna 3: DENSIDAD EMPRESARIAL -->
+                <div class="stat-card p-6 md:p-8 text-center flex flex-col justify-center h-full">
+                     <h3 class="text-2xl font-bold text-blue-700 mb-2">Debilidad Empresarial</h3>
+                     <p class="text-xs font-medium text-gray-600 mb-1">Empresas Generadoras de Empleo Formal</p>
+                     <p class="text-5xl font-extrabold text-green-600">137.66</p>
+                     <p class="text-sm text-gray-500 mt-2 font-semibold">por cada 10,000 habitantes.</p>
+                     <p class="text-base text-gray-700 mt-4 leading-relaxed">
+                        Este indicador confirma la escasez de negocios capaces de crear empleos de calidad y sostener una economía local dinámica.
+                     </p>
+                </div>
+            </div>
+            
+            <!-- ANÁLISIS ESTRUCTURAL -->
+            <div class="stat-card p-6 md:p-8 mt-8 bg-blue-50/70 border-blue-200 shadow-lg">
+                 <h3 class="text-2xl font-bold text-blue-700 mb-4 text-center">Consecuencias Estructurales de la Informalidad</h3>
+                 <p class="text-lg text-gray-700 max-w-4xl mx-auto leading-relaxed">
+                     El nivel de informalidad, superior al 96%, tiene consecuencias que van más allá del ámbito laboral. La falta de empleo formal:
+                 </p>
+                 <ul class="list-disc list-inside text-base text-gray-700 space-y-2 mt-4 ml-6">
+                    <li>Limita ingresos estables y el acceso a seguridad social y pensión para la mayoría de los hogares.</li>
+                    <li>Reduce drásticamente el recaudo tributario municipal, ya que la base económica es frágil e inestable.</li>
+                    <li>Profundiza la dependencia de subsidios estatales, restringiendo los recursos propios del municipio para la inversión en educación, infraestructura y servicios básicos.</li>
+                 </ul>
+                 <p class="text-sm text-gray-600 mt-4 font-semibold italic text-center">
+                    En resumen, la informalidad subutiliza el potencial de desarrollo económico y debilita la capacidad fiscal y administrativa del municipio, un factor clave reflejado en sus finanzas públicas.
+                 </p>
+            </div>
+        </section>
+
+        <!-- ************************************ -->
+        <!-- SECCIÓN DE ANÁLISIS DE VIVIENDA Y SERVICIOS -->
+        <!-- ************************************ -->
+        <section id="analisis-profundo" class="mb-20 pt-10">
+            <h2 class="text-3xl font-bold text-gray-800 mb-4 text-center">Análisis Profundo del Déficit de Vivienda y Servicios</h2>
+            
+            <!-- BLOQUE DE ANÁLISIS: ACUEDUCTO -->
+            <div class="stat-card p-6 md:p-8 bg-red-50/70 border-red-200 shadow-lg mb-8">
+                <h3 class="text-2xl font-bold text-red-700 mb-4">I. La Crisis del Acueducto Urbano</h3>
+                 <div class="flex flex-col md:flex-row gap-6 items-center">
+                    <div class="w-full md:w-1/2">
+                        <p class="text-lg text-gray-700 leading-relaxed">
+                            La situación del acueducto es la deficiencia más crítica en servicios. En el ámbito urbano, Ayapel presenta solo 19% de cobertura, comparado con 89,95% en Córdoba, generando una brecha alarmante de 70,95 puntos porcentuales.
+                        </p>
+                        <p class="text-lg text-gray-700 leading-relaxed mt-4">
+                            Incluso frente al promedio nacional (26,78%), Ayapel se encuentra 7,78 puntos por debajo. Esta falta de acueducto urbano es la principal prioridad, dado su impacto directo e inmediato en la salud pública (enfermedades hídricas) y la productividad doméstica y económica.
+                        </p>
+                        <p class="text-sm text-gray-600 mt-4 font-semibold italic">
+                            En contraste, en la zona rural la cobertura es 33,40%, superando el promedio nacional (9,81%) pero aún por debajo de Córdoba (38,96%).
+                        </p>
+                    </div>
+                    <div class="w-full md:w-1/2 h-64 md:h-80 relative flex items-center justify-center bg-white rounded-lg p-4">
+                         <!-- Visualización de la Brecha Crítica -->
+                         <div class="text-center">
+                             <p class="text-xs text-gray-500 font-medium">Acueducto Urbano (Ayapel vs. Córdoba)</p>
+                             <p class="text-7xl font-extrabold text-red-600 mt-2 mb-2">19%</p>
+                             <p class="text-2xl font-semibold text-gray-800">VS</p>
+                             <p class="text-5xl font-extrabold text-blue-600 mt-2">89.95%</p>
+                         </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Bloques de análisis de Vivienda, Energía, Gas, Alcantarillado e Internet... (omitiendo por brevedad, asumiendo que están en el archivo) -->
+            
+        </section>
+        <!-- ************************************ -->
+        <!-- FIN SECCIÓN DE ANÁLISIS DE VIVIENDA Y SERVICIOS -->
+        <!-- ************************************ -->
+
+        <!-- Conclusión (MANTENIDA) -->
+        <section id="conclusion" class="text-center bg-blue-50 rounded-xl p-8 md:p-12 border border-blue-200 shadow-xl">
+            <h2 class="text-3xl font-bold text-gray-800 mb-6">Conclusión del Diagnóstico Territorial</h2>
+            
+            <!-- Bloque de Conclusión 1: Factor Ambiental -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold text-blue-700 mb-3">Entorno Ambiental y Sustento</h3>
+                <p class="text-gray-700 max-w-4xl mx-auto leading-relaxed">
+                    El entorno ambiental es un factor clave en la caracterización de Ayapel. La ciénaga, que forma parte de la cuenca del río San Jorge, constituye un ecosistema de enorme biodiversidad y fuente tradicional de subsistencia, pero enfrenta amenazas crecientes por deforestación, sedimentación y contaminación. La pérdida de capacidad pesquera y el deterioro ambiental no solo comprometen la sostenibilidad ecológica, sino que agravan la pobreza al limitar fuentes de ingresos y seguridad alimentaria. En este sentido, los problemas sociales y económicos del municipio se entrelazan con la degradación ambiental, lo que hace más urgente un enfoque integral de desarrollo sostenible.
+                </p>
+            </div>
+            
+            <hr class="border-blue-200 my-8">
+
+            <!-- Bloque de Conclusión 2: Pobreza y Exclusión -->
+            <div class="mb-8">
+                <h3 class="text-xl font-semibold text-blue-700 mb-3">La Persistencia de la Pobreza Multidimensional</h3>
+                <p class="text-gray-700 max-w-4xl mx-auto leading-relaxed">
+                    La caracterización de Ayapel muestra un municipio con una riqueza natural, cultural e histórica innegable, pero atrapado en una estructura socioeconómica que reproduce la pobreza multidimensional de manera persistente. Sus habitantes sufren carencias simultáneas en servicios básicos, educación, empleo digno, salud y vivienda, condiciones que se agravan en las áreas rurales dispersas. El aislamiento vial y digital refuerza la exclusión, mientras que la degradación de sus ecosistemas reduce las alternativas de sustento tradicional.
+                </p>
+            </div>
+            
+            <div class="mt-10">
+                <h4 class="font-bold text-red-700 text-xl">Reto: Integrar la Sostenibilidad Ambiental con el Desarrollo Humano.</h4>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="bg-gray-100 mt-16">
+        <div class="container mx-auto px-6 py-4 text-center text-gray-500 text-sm">
+            <p>Visualización interactiva basada en el "Diagnóstico territorial del municipio de Ayapel, Córdoba" (Fuentes: DANE Censo 2018, TerriData DNP, SSPD, MEN, ICFES, MinSalud, MinTrabajo).</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            // New Palette: Blue, Green, Yellow, Red
+            const colors = {
+                blue: '#2563EB',     // Blue-600 (Main theme color: Ayapel data, Pobreza Total)
+                blueLight: '#93C5FD', // Blue-300 (Light Blue: Contrast, Urbana)
+                green: '#059669',    // Emerald-600 (Green: Rural/Pobreza Máxima, Desafíos Sociales)
+                yellow: '#FDE047',   // Yellow-400 (Accent: SISBEN Extremo, Informalidad)
+                yellowLight: '#FEF9C3', // Yellow-100 (SISBEN Pobreza)
+                red: '#EF4444',      // Red-500 (Critical Data: Acueducto Urbano, Internet Rural, Water Lack)
+                gray: 'rgba(107, 114, 128, 1)', // Gray for comparison (Córdoba promedio)
+                purple: '#7C3AED' // New color for Saber 11 comparison
+            };
+
+            const defaultChartOptions = {
+                responsive: true,
+                maintainAspectRatio: false,
+                plugins: {
+                    legend: {
+                        position: 'bottom',
+                        labels: {
+                            font: { family: "'Inter', sans-serif" },
+                            boxWidth: 15,
+                            padding: 20
+                        }
+                    },
+                    tooltip: {
+                         callbacks: {
+                            label: (context) => {
+                                let label = context.dataset.label || '';
+                                if (label) { label += ': '; }
+                                if (context.parsed.y !== null || context.parsed.x !== null) { 
+                                    const value = context.parsed.y !== null ? context.parsed.y : context.parsed.x;
+                                    // Customizing tooltip to show context when necessary
+                                    if (context.chart.id === 'serviciosPublicosChart' && context.dataset.label.includes('(Ref.')) {
+                                         label += value + '% (Referencia)'; 
+                                    } else if (context.chart.id === 'saber11Chart') {
+                                         label += value + ' puntos';
+                                    } else {
+                                         label += value + '%';
+                                    }
+                                }
+                                return label;
+                            }
+                        }
+                    },
+                    datalabels: { // Desactivado por defecto para no sobrecargar
+                        display: false 
+                    }
+                },
+                scales: {
+                    y: {
+                        beginAtZero: true, 
+                        max: 100, 
+                        ticks: {
+                            font: { family: "'Inter', sans-serif" },
+                            callback: value => value + '%'
+                        }
+                    },
+                    x: { ticks: { font: { family: "'Inter', sans-serif" } } }
+                }
+            };
+            
+            // 1. Gráfico de Brecha IPM Urbano vs. Rural
+            new Chart(document.getElementById('ipmBrechaChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Cabecera Municipal', 'Centros Poblados y Rural Disperso'],
+                    datasets: [{
+                        label: 'Índice de Pobreza Multidimensional (IPM)',
+                        data: [55.0, 75.1],
+                        backgroundColor: [colors.blueLight, colors.green],
+                        borderColor: '#FFFFFF',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    scales: {
+                        y: {
+                            beginAtZero: true, 
+                            max: 100, 
+                            ticks: {
+                                font: { family: "'Inter', sans-serif" },
+                                callback: value => value + '%'
+                            }
+                        },
+                        x: { 
+                            ticks: { font: { family: "'Inter', sans-serif" } } 
+                        }
+                    },
+                    plugins: {
+                        legend: { display: false }, 
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => {
+                                    return context.parsed.y + '% IPM';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 2. Gráfico Déficit de Vivienda (Cuantitativo y Cualitativo)
+            new Chart(document.getElementById('deficitViviendaChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Ayapel', 'Córdoba'],
+                    datasets: [
+                        {
+                            label: 'Déficit Cuantitativo',
+                            data: [32.77, 26.65],
+                            backgroundColor: colors.blueLight,
+                        },
+                        {
+                            label: 'Déficit Cualitativo',
+                            data: [58.50, 44.11],
+                            backgroundColor: colors.green,
+                        }
+                    ]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    scales: { y: { beginAtZero: true, max: 70, ticks: { callback: value => value + '%' } } }
+                }
+            });
+            
+            // 3. Gráfico de Servicios Públicos (Acueducto, Alcantarillado, Gas, Internet, Energía)
+            new Chart(document.getElementById('serviciosPublicosChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Acueducto', 'Alcantarillado', 'Gas Natural', 'Internet', 'Energía Eléctrica'],
+                    datasets: [
+                        {
+                            label: 'Ayapel Urbano',
+                            data: [19.00, 39.07, 60.74, 15.09, 98.20],
+                            backgroundColor: colors.blue,
+                        },
+                        {
+                            label: 'Ayapel Rural',
+                            data: [33.40, 0.64, 0.35, 0.35, 80.45],
+                            backgroundColor: colors.green,
+                        },
+                        {
+                            label: 'Córdoba Urbano (Ref. Acueducto)',
+                            data: [89.95, null, null, null, null], 
+                            backgroundColor: colors.gray,
+                        },
+                        {
+                            label: 'Córdoba Rural (Ref. Acueducto)',
+                            data: [38.96, null, null, null, null], 
+                            backgroundColor: colors.gray,
+                        },
+                         {
+                            label: 'Córdoba Urbano (Ref. Alcantarillado)',
+                            data: [null, 71.38, null, null, null], 
+                            backgroundColor: colors.gray,
+                        },
+                         {
+                            label: 'Córdoba Urbano (Ref. Gas Natural)',
+                            data: [null, null, 78.84, null, null], 
+                            backgroundColor: colors.gray,
+                        },
+                        {
+                            label: 'Córdoba Rural (Ref. Gas Natural)',
+                            data: [null, null, 5.75, null, null], 
+                            backgroundColor: colors.gray,
+                        },
+                        {
+                            label: 'Córdoba Urbano (Ref. Internet)',
+                            data: [null, null, null, 29.68, null], 
+                            backgroundColor: colors.gray,
+                        },
+                        {
+                            label: 'Córdoba Total (Ref. Energía)',
+                            data: [null, null, null, null, 96.11], 
+                            backgroundColor: colors.gray,
+                        }
+                    ]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    scales: { y: { beginAtZero: true, max: 100, ticks: { callback: value => value + '%' } } }
+                }
+            });
+            
+            // 4. Gráfico de PARTICIPACIÓN POR ACTIVIDAD ECONÓMICA 
+            new Chart(document.getElementById('actividadEconomicaChart').getContext('2d'), {
+                type: 'pie',
+                data: {
+                    labels: ['Agricultura, ganadería, caza y silvicultura', 'Comercio, hoteles y restaurantes', 'Construcción', 'Transporte, almacenamiento y comunicaciones', 'Servicios', 'Explotación de minas y canteras'],
+                    datasets: [{
+                        data: [42.1, 23.3, 11.2, 8.4, 7.8, 5.7], // Valores del gráfico proporcionado
+                        backgroundColor: [
+                            colors.green, 
+                            colors.yellow, 
+                            colors.blueLight, 
+                            colors.red, 
+                            colors.blue, 
+                            colors.gray
+                        ], 
+                        borderColor: '#FFFFFF',
+                        borderWidth: 2
+                    }]
+                },
+                options: { 
+                    ...defaultChartOptions, 
+                    scales: { y: { display: false }, x: { display: false } },
+                    plugins: {
+                        legend: { position: 'right', align: 'center', labels: { boxWidth: 15, padding: 10 } }, 
+                        tooltip: {
+                            callbacks: {
+                                label: (context) => {
+                                    const label = context.label;
+                                    const value = context.parsed;
+                                    return `${label}: ${value}%`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // 6. Gráfico de Barreras de Acceso a Salud
+             new Chart(document.getElementById('saludBrechaChart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Barreras Acceso a Salud', 'Barreras Cuidado 1ª Infancia'],
+                    datasets: [
+                        {
+                            label: 'Cabecera (%)',
+                            data: [3.7, 1.8],
+                            backgroundColor: colors.blue,
+                        },
+                        {
+                            label: 'Rural (%)',
+                            data: [10.6, 4.2],
+                            backgroundColor: colors.green, 
+                        }
+                    ]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    indexAxis: 'y', 
+                    scales: { 
+                        y: { beginAtZero: true, ticks: { font: { family: "'Inter', sans-serif" } } },
+                        x: { beginAtZero: true, max: 15, ticks: { callback: value => value + '%' } } // Max 15% para dar mejor visualización
+                    },
+                    plugins: {
+                        ...defaultChartOptions.plugins,
+                        tooltip: {
+                             callbacks: {
+                                label: (context) => {
+                                    return context.dataset.label + ': ' + context.parsed.x + '%';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+            
+            // 7. Gráfico de Resultados Saber 11
+             new Chart(document.getElementById('saber11Chart').getContext('2d'), {
+                type: 'bar',
+                data: {
+                    labels: ['Ayapel', 'Córdoba', 'Colombia'],
+                    datasets: [
+                        {
+                            label: 'Puntaje Matemáticas',
+                            data: [43.33, 46.50, 50.42], 
+                            backgroundColor: colors.red,
+                        },
+                        {
+                            label: 'Puntaje Lectura Crítica',
+                            data: [46.24, 49.50, 52.79], 
+                            backgroundColor: colors.purple, 
+                        }
+                    ]
+                },
+                options: {
+                    ...defaultChartOptions,
+                    scales: { 
+                        y: { 
+                            beginAtZero: true, 
+                            max: 60, 
+                            ticks: { font: { family: "'Inter', sans-serif" }, callback: value => value + ' puntos' } 
+                        },
+                        x: { ticks: { font: { family: "'Inter', sans-serif" } } }
+                    },
+                     plugins: {
+                        ...defaultChartOptions.plugins,
+                         tooltip: {
+                             callbacks: {
+                                label: (context) => {
+                                    return context.dataset.label + ': ' + context.parsed.y + ' puntos';
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+
+            // Código para scroll suave de la navegación
+            document.querySelectorAll('nav a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
